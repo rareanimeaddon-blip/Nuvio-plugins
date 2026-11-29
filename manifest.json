@@ -283,14 +283,14 @@
       ],
       "description": "KissKH Asian dramas and movies (kisskh.do): direct MP4 and HLS streams from its own API",
       "enabled": true,
-      "filename": "providers/kisskh1.js",
+      "filename": "providers/kisskh2.js",
       "id": "kisskh",
       "name": "KissKH",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "author": "Converted",
@@ -647,5 +647,5 @@
       "version": "1.0.4"
     }
   ],
-  "version": "1.2.286"
+  "version": "1.2.287"
 }
