@@ -167,22 +167,6 @@
         "hi",
         "en"
       ],
-      "description": "Indian TV serials (Star Plus, Colors, Zee TV, Sony, SAB) - dated episodes resolved to direct 720p mp4 parts",
-      "enabled": true,
-      "filename": "providers/desiserials4.js",
-      "id": "desiserials",
-      "name": "DesiSerials",
-      "supportedTypes": [
-        "tv"
-      ],
-      "version": "1.0.3"
-    },
-    {
-      "author": "Muse",
-      "contentLanguage": [
-        "hi",
-        "en"
-      ],
       "description": "Hindi/dual-audio movies & web series \u2014 IMDb-keyed, HubCloud/PixelDrain + direct files",
       "enabled": true,
       "filename": "providers/dudefilms4.js",
@@ -647,5 +631,5 @@
       "version": "1.0.4"
     }
   ],
-  "version": "1.2.287"
+  "version": "1.2.288"
 }
