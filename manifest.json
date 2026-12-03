@@ -411,14 +411,14 @@
       ],
       "description": "Purstream French VF/VOSTFR streams via its API",
       "enabled": true,
-      "filename": "providers/purstream4.js",
+      "filename": "providers/purstream5.js",
       "id": "purstream",
       "name": "Purstream",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "author": "Converted",
@@ -570,7 +570,7 @@
       "contentLanguage": [
         "en"
       ],
-      "description": "Streams from Vivarium (vivarium.st): movies and TV via HMAC-signed API — servers Hades, Hemera, Hyperion, Nyx, Orion, Poseidon, Tethys, Theia, Tyche, plus dub languages.",
+      "description": "Streams from Vivarium (vivarium.st): movies and TV via HMAC-signed API \u2014 servers Hades, Hemera, Hyperion, Nyx, Orion, Poseidon, Tethys, Theia, Tyche, plus dub languages.",
       "enabled": true,
       "filename": "providers/vivarium4.js",
       "id": "vivarium",
@@ -631,5 +631,5 @@
       "version": "1.0.4"
     }
   ],
-  "version": "1.2.290"
+  "version": "1.2.291"
 }
