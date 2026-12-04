@@ -1930,7 +1930,7 @@ async function bypassGate(gateUrl) {
 
 // AnimeDekhoProvider.fetchWatch(postId, epId, cookie, nonce)
 async function fetchWatch(postId, epId, cookie, nonce) {
-    const headers = { "Content-Type": "application/json" };
+    const headers = { "Content-Type": "application/json", "Referer": MAIN_URL + "/" };
     if (!isBlank(cookie)) headers["Cookie"] = "dgt_verified=" + cookie;
     if (!isBlank(nonce)) headers["x-wp-nonce"] = nonce;
     try {
