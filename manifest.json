@@ -572,14 +572,14 @@
       ],
       "description": "Streams from Vivarium (vivarium.st): movies and TV via HMAC-signed API \u2014 servers Hades, Hemera, Hyperion, Nyx, Orion, Poseidon, Tethys, Theia, Tyche, plus dub languages.",
       "enabled": true,
-      "filename": "providers/vivarium5.js",
+      "filename": "providers/vivarium6.js",
       "id": "vivarium",
       "name": "Vivarium",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.6"
+      "version": "1.0.7"
     },
     {
       "author": "Converted",
@@ -621,15 +621,15 @@
       ],
       "description": "ZXCStream movies and shows via VidBolt resolve",
       "enabled": true,
-      "filename": "providers/zxcstream5.js",
+      "filename": "providers/zxcstream6.js",
       "id": "zxcstream",
       "name": "ZXCStream",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.5"
+      "version": "1.0.6"
     }
   ],
-  "version": "1.2.294"
+  "version": "1.2.295"
 }
