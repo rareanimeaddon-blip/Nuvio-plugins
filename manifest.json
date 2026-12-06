@@ -331,14 +331,14 @@
       ],
       "description": "MultiMovies movies and shows",
       "enabled": true,
-      "filename": "providers/multimovies15.js",
+      "filename": "providers/multimovies16.js",
       "id": "multimovies",
       "name": "MultiMovies",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.6"
+      "version": "1.1.7"
     },
     {
       "author": "Converted",
@@ -524,14 +524,14 @@
       ],
       "description": "VideoAPI movies and TV (videoapi.la): direct HLS master via Vimeos embed, own .vtt subs + addon English subs",
       "enabled": true,
-      "filename": "providers/videoapi1.js",
+      "filename": "providers/videoapi2.js",
       "id": "videoapi",
       "name": "VideoAPI",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "id": "vidlink",
@@ -631,5 +631,5 @@
       "version": "1.0.6"
     }
   ],
-  "version": "1.2.295"
+  "version": "1.2.297"
 }
