@@ -472,6 +472,23 @@
     {
       "author": "Converted",
       "contentLanguage": [
+        "en",
+        "hi"
+      ],
+      "description": "ThugTV movies and TV (thugtv.st): direct HLS streams from its own servers Citadel and Prime",
+      "enabled": true,
+      "filename": "providers/thugtv1.js",
+      "id": "thugtv",
+      "name": "ThugTV",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "author": "Converted",
+      "contentLanguage": [
         "hi"
       ],
       "description": "Toonix (toonix.bond) - TV anime and cartoons via the site's own hydrax streams API (SORA server, 480p/360p MP4) plus direct archive.org MP4s (Legacy server).",
@@ -631,5 +648,5 @@
       "version": "1.0.6"
     }
   ],
-  "version": "1.2.298"
+  "version": "1.2.299"
 }

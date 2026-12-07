@@ -1,0 +1,409 @@
+/*
+ * ThugTV — Nuvio plugin (scraper)
+ *
+ * Source: thugtv.st / embed.thugtv.st — own first-party stream API, TMDB-keyed,
+ * no login, no API key, no bot gate (verified live 2026-12-06).
+ *
+ *   GET https://api.thugtv.online/api/stream/movie/{tmdbId}
+ *   GET https://api.thugtv.online/api/stream/tv/{tmdbId}/{season}/{episode}
+ *     -> { sources: [...], pending: false }
+ *
+ * ONLY the site's own direct servers are used (user rule: original servers,
+ * nothing scraped or re-framed from anywhere else):
+ *
+ *   Citadel (server-direct-castle): direct signed HLS on img1.hscow.com,
+ *     720p + 480p variants, .vtt subtitles, per-language audio playlists
+ *     (EN, HI, TA, ...). Playlist + first segment verified live (200, 206,
+ *     segment starts with MPEG-TS sync byte 0x47).
+ *   Prime (server-direct-prime): resolvePath -> GET {api}/stream/direct/prime/...
+ *     -> { status: "ready", source: { url } } — direct HLS on thugtvrelay.icu,
+ *     quality "Auto". Playlist verified live (200, real VOD playlist).
+ *
+ * DELIBERATELY EXCLUDED:
+ *   MovieBox (server-direct-moviebox) — banned by name.
+ *   Velvet (server-direct-moviebox-tv) — MovieBox content re-served through
+ *     ThugTV's own worker (URL path /moviebox/...) AND currently down
+ *     (503 "Storage box upstream authentication not configured").
+ *   All 11 embed lanes — third-party re-frames, not ThugTV servers:
+ *     Vidrift, Vidly, VidBolt, Vixsrc (banned vidfamily), Vidrock,
+ *     VidSrc (banned vidfamily), AnyEmbed, AutoEmbed, VidLink (banned
+ *     vidfamily), Videasy, MultiEmbed.
+ *
+ * Coverage (verified live 2026-12-06): Hollywood + TV strong
+ * (Matrix, Inception, Project Hail Mary, Sinners 2025: Citadel + Prime;
+ * Breaking Bad S1E1: Citadel 720p EN+HI audio + Prime).
+ * Bollywood / sitcoms are Prime-only (Dangal, 3 Idiots, Friends S1E1:
+ * no Citadel). Unknown TMDB ids return no direct streams (never throws).
+ *
+ * Stream URLs are signed and short-lived (Citadel Expires ~2 days, Prime
+ * ticket per resolve) — resolved fresh on every call, never cached.
+ */
+"use strict";
+
+var API_BASES = [
+    "https://api.thugtv.online/api",
+    "https://thugtv.st/api"
+];
+var DESKTOP_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36";
+var HTTP_TIMEOUT_MS = 10000;
+var RESOLVE_TIMEOUT_MS = 6000;
+
+// WebOS-safe sleep: setTimeout when present, spin-wait fallback (webOS 22
+// drops setTimeout in some runtimes — same pattern as AnimeDekho).
+function sleep(ms) {
+    return new Promise(function (resolve) {
+        if (typeof setTimeout === "function") {
+            setTimeout(resolve, ms);
+        } else {
+            var end = Date.now() + ms;
+            while (Date.now() < end) { /* spin */ }
+            resolve();
+        }
+    });
+}
+
+function timeoutSignal(ms) {
+    try {
+        if (typeof AbortController !== "undefined") {
+            var c = new AbortController();
+            if (typeof setTimeout === "function") {
+                setTimeout(function () { try { c.abort(); } catch (e) {} }, ms);
+            }
+            return c.signal;
+        }
+    } catch (e) {}
+    return undefined;
+}
+
+function isBlank(s) {
+    return s == null || String(s).trim() === "";
+}
+
+function toIntOrNull(s) {
+    if (s == null) return null;
+    var t = String(s).trim();
+    if (!/^[+-]?\d+$/.test(t)) return null;
+    var n = parseInt(t, 10);
+    return isNaN(n) ? null : n;
+}
+
+// Origin + path of a URL (no query): two signed URLs for the same file
+// share a path. The API sometimes lists a language whose playlist is the
+// SAME file as the main stream, only re-signed — that is not a real dub,
+// so audio entries are de-duplicated by path, not by full string.
+function urlPath(u) {
+    try {
+        var x = new URL(String(u));
+        return x.protocol + "//" + x.host + x.pathname;
+    } catch (e) {
+        return String(u).split("?")[0];
+    }
+}
+
+// "720p" -> 720, "Auto"/null -> 0 (unknown).
+function qualityFromLabel(label) {
+    if (label == null) return 0;
+    var m = /(\d{3,4})\s*p/i.exec(String(label));
+    return m ? parseInt(m[1], 10) : 0;
+}
+
+function streamHeaders(referer) {
+    return { "Referer": referer, "User-Agent": DESKTOP_UA };
+}
+
+function httpGetJson(url, referer) {
+    return fetch(url, {
+        method: "GET",
+        headers: { "Referer": referer, "User-Agent": DESKTOP_UA },
+        redirect: "follow",
+        signal: timeoutSignal(HTTP_TIMEOUT_MS)
+    }).then(function (res) {
+        return res.text();
+    }).then(function (text) {
+        try {
+            return JSON.parse(text);
+        } catch (e) {
+            return null;
+        }
+    }).catch(function (e) {
+        return null;
+    });
+}
+
+// The site's stream list for one title. Tries each API base in order.
+// Returns { data, base } — the base that answered, so Prime resolves reuse it.
+function fetchSources(tmdbId, mediaType, season, episode, referer) {
+    var path = mediaType === "tv"
+        ? "/stream/tv/" + tmdbId + "/" + season + "/" + episode
+        : "/stream/movie/" + tmdbId;
+    var chain = Promise.resolve(null);
+    API_BASES.forEach(function (base) {
+        chain = chain.then(function (prev) {
+            if (prev != null) return prev;
+            return httpGetJson(base + path, referer).then(function (data) {
+                if (data == null) return null;
+                return { data: data, base: base };
+            });
+        });
+    });
+    return chain;
+}
+
+// Prime ships only a resolvePath; one extra GET returns the real URL.
+// Uses the same API base that served the list (a second base would double
+// the wait when the title simply has no Prime stream). Short timeout:
+// an unknown title hangs this endpoint instead of answering.
+function resolvePrime(base, resolvePath, referer) {
+    return fetch(base + resolvePath, {
+        method: "GET",
+        headers: { "Referer": referer, "User-Agent": DESKTOP_UA },
+        redirect: "follow",
+        signal: timeoutSignal(RESOLVE_TIMEOUT_MS)
+    }).then(function (res) {
+        return res.text();
+    }).then(function (text) {
+        try {
+            var data = JSON.parse(text);
+            if (data == null) return null;
+            var src = data.source || null;
+            if (src == null || isBlank(src.url)) return null;
+            if (data.status != null && String(data.status) !== "ready") return null;
+            return src;
+        } catch (e) {
+            return null;
+        }
+    }).catch(function (e) {
+        return null;
+    });
+}
+
+function subtitlesOf(src) {
+    var out = [];
+    var subs = src.subtitles || [];
+    for (var i = 0; i < subs.length; i++) {
+        var s = subs[i];
+        if (s != null && !isBlank(s.url)) {
+            out.push({
+                lang: s.lang || "en",
+                label: s.label || s.lang || "English",
+                url: String(s.url)
+            });
+        }
+    }
+    return out;
+}
+
+// Citadel: one stream per quality variant of the main (first) audio, plus one
+// 720p stream per extra audio language (each language is its own playlist).
+function citadelStreams(src, referer) {
+    var out = [];
+    var subs = subtitlesOf(src);
+    var variants = src.qualityVariants || [];
+    var mainUrl = src.url || null;
+    var mainQuality = qualityFromLabel(src.quality) || 720;
+    if (!isBlank(mainUrl)) {
+        if (variants.length > 0) {
+            for (var i = 0; i < variants.length; i++) {
+                var v = variants[i];
+                if (v == null || isBlank(v.url)) continue;
+                var q = qualityFromLabel(v.label) || mainQuality;
+                out.push({
+                    name: "Citadel",
+                    title: "Citadel " + q + "p",
+                    url: String(v.url),
+                    quality: q,
+                    headers: streamHeaders(referer),
+                    type: "hls",
+                    subtitles: subs
+                });
+            }
+        } else {
+            out.push({
+                name: "Citadel",
+                title: "Citadel " + mainQuality + "p",
+                url: String(mainUrl),
+                quality: mainQuality,
+                headers: streamHeaders(referer),
+                type: "hls",
+                subtitles: subs
+            });
+        }
+    }
+    // Extra audio languages (skip the first — it is the main stream above,
+    // unless there was no main URL, in which case the first audio counts).
+    // Skip any language whose playlist file is the main file re-signed.
+    var audios = src.audioStreams || [];
+    var seenPaths = {};
+    if (!isBlank(mainUrl)) seenPaths[urlPath(mainUrl)] = true;
+    var startJ = isBlank(mainUrl) ? 0 : 1;
+    for (var j = startJ; j < audios.length; j++) {
+        var a = audios[j];
+        if (a == null || isBlank(a.url)) continue;
+        var label = a.label || a.lang || "Audio";
+        var ap = urlPath(a.url);
+        if (seenPaths[ap]) continue;
+        seenPaths[ap] = true;
+        out.push({
+            name: "Citadel • " + label,
+            title: "Citadel " + label + " 720p",
+            url: String(a.url),
+            quality: 720,
+            headers: streamHeaders(referer),
+            type: "hls",
+            subtitles: subs
+        });
+    }
+    return out;
+}
+
+function primeStream(src, referer) {
+    if (src == null || isBlank(src.url)) return null;
+    var url = String(src.url);
+    if (url.indexOf("data:") === 0) {
+        // Sometimes Prime returns the master playlist inline as a base64
+        // data: URI. The app cannot play a data: URI, so decode it and
+        // emit the best variant playlist (a normal https URL) instead.
+        var best = bestDataVariant(url);
+        if (best == null) return null;
+        return {
+            name: "Prime",
+            title: "Prime " + best.quality + "p",
+            url: best.url,
+            quality: best.quality,
+            headers: streamHeaders(referer),
+            type: "hls"
+        };
+    }
+    return {
+        name: "Prime",
+        title: "Prime",
+        url: url,
+        quality: qualityFromLabel(src.quality),
+        headers: streamHeaders(referer),
+        type: "hls"
+    };
+}
+
+// Minimal base64 -> string (no atob dependency — webOS-safe).
+function base64DecodeToString(b64) {
+    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    var clean = String(b64).replace(/[^A-Za-z0-9+/=]/g, "");
+    var out = [];
+    var i = 0;
+    while (i < clean.length) {
+        var e1 = chars.indexOf(clean.charAt(i++));
+        var e2 = chars.indexOf(clean.charAt(i++));
+        var e3 = chars.indexOf(clean.charAt(i++));
+        var e4 = chars.indexOf(clean.charAt(i++));
+        if (e1 < 0 || e2 < 0) break;
+        var n = (e1 << 18) | (e2 << 12) | ((e3 < 0 ? 0 : e3) << 6) | (e4 < 0 ? 0 : e4);
+        out.push(String.fromCharCode((n >> 16) & 255));
+        if (e3 >= 0) out.push(String.fromCharCode((n >> 8) & 255));
+        if (e4 >= 0) out.push(String.fromCharCode(n & 255));
+    }
+    return out.join("");
+}
+
+// Decode a data: playlist and pick the best variant at or under 1080p
+// (the site's own cap). Returns { url, quality } or null.
+function bestDataVariant(dataUrl) {
+    try {
+        var comma = dataUrl.indexOf(",");
+        if (comma === -1) return null;
+        var text = base64DecodeToString(dataUrl.substring(comma + 1));
+        if (text == null || text.indexOf("#EXTM3U") !== 0) return null;
+        var lines = text.split("\n");
+        var best = null;
+        for (var i = 0; i < lines.length; i++) {
+            var line = lines[i];
+            if (line.indexOf("#EXT-X-STREAM-INF:") !== 0) continue;
+            var rm = /RESOLUTION=(\d+)x(\d+)/.exec(line);
+            if (rm == null) continue;
+            var h = parseInt(rm[2], 10);
+            var u = (lines[i + 1] || "").trim();
+            if (u === "" || u.indexOf("http") !== 0) continue;
+            if (h > 1080) continue;
+            if (best == null || h > best.quality) best = { url: u, quality: h };
+        }
+        if (best != null) return best;
+        // No variant at or under 1080p: take the smallest available.
+        var smallest = null;
+        for (var j = 0; j < lines.length; j++) {
+            var l2 = lines[j];
+            if (l2.indexOf("#EXT-X-STREAM-INF:") !== 0) continue;
+            var rm2 = /RESOLUTION=(\d+)x(\d+)/.exec(l2);
+            if (rm2 == null) continue;
+            var h2 = parseInt(rm2[2], 10);
+            var u2 = (lines[j + 1] || "").trim();
+            if (u2 === "" || u2.indexOf("http") !== 0) continue;
+            if (smallest == null || h2 < smallest.quality) smallest = { url: u2, quality: h2 };
+        }
+        return smallest;
+    } catch (e) {
+        return null;
+    }
+}
+
+async function getStreams(tmdbId, mediaType, season, episode) {
+    try {
+        var s = toIntOrNull(season);
+        var e = toIntOrNull(episode);
+        if (mediaType === "tv") {
+            if (s == null) s = 1;
+            if (e == null) e = 1;
+        }
+        var referer = mediaType === "tv"
+            ? "https://embed.thugtv.st/tv/" + tmdbId + "/" + s + "/" + e
+            : "https://embed.thugtv.st/movie/" + tmdbId;
+
+        var res = await fetchSources(tmdbId, mediaType, s, e, referer);
+        var data = res != null ? res.data : null;
+        var apiBase = res != null ? res.base : API_BASES[0];
+        // The API sometimes answers while still gathering: one quick refetch.
+        if (data != null && data.pending === true) {
+            var hasDirect = false;
+            var list = data.sources || [];
+            for (var k = 0; k < list.length; k++) {
+                if (list[k] != null && list[k].type === "hls") { hasDirect = true; break; }
+            }
+            if (!hasDirect) {
+                await sleep(1500);
+                var res2 = await fetchSources(tmdbId, mediaType, s, e, referer);
+                if (res2 != null) { data = res2.data; apiBase = res2.base; }
+            }
+        }
+        if (data == null) return [];
+        var sources = data.sources || [];
+        var out = [];
+        var primePaths = [];
+        for (var i = 0; i < sources.length; i++) {
+            var src = sources[i];
+            if (src == null || src.type !== "hls") continue; // embeds ignored
+            var id = String(src.id || "");
+            if (id === "server-direct-castle" || id === "server-direct-castle-tv") {
+                var cs = citadelStreams(src, referer);
+                for (var c = 0; c < cs.length; c++) out.push(cs[c]);
+            } else if (id === "server-direct-prime" || id === "server-direct-prime-tv") {
+                if (!isBlank(src.url)) {
+                    var ps = primeStream(src, referer);
+                    if (ps != null) out.push(ps);
+                } else if (!isBlank(src.resolvePath)) {
+                    primePaths.push(String(src.resolvePath));
+                }
+            }
+            // server-direct-moviebox / Velvet / everything else: excluded.
+        }
+        for (var p = 0; p < primePaths.length; p++) {
+            var resolved = await resolvePrime(apiBase, primePaths[p], referer);
+            var ps2 = primeStream(resolved, referer);
+            if (ps2 != null) out.push(ps2);
+        }
+        return out;
+    } catch (err) {
+        try { console.error("ThugTV: " + err); } catch (e) {}
+        return [];
+    }
+}
+
+module.exports = { getStreams: getStreams };
+try { global.getStreams = getStreams; } catch (e) {}
