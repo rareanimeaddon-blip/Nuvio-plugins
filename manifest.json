@@ -461,14 +461,14 @@
       ],
       "description": "ThugTV movies and TV (thugtv.st): direct HLS streams from its own servers Citadel and Prime",
       "enabled": true,
-      "filename": "providers/thugtv2.js",
+      "filename": "providers/thugtv3.js",
       "id": "thugtv",
       "name": "ThugTV",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "author": "Converted",
@@ -632,5 +632,5 @@
       "version": "1.0.6"
     }
   ],
-  "version": "1.2.300"
+  "version": "1.2.301"
 }
