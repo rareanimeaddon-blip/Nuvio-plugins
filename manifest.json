@@ -299,14 +299,14 @@
       ],
       "description": "MoviesDrive movies and shows",
       "enabled": true,
-      "filename": "providers/moviesdrive13.js",
+      "filename": "providers/moviesdrive14.js",
       "id": "moviesdrive",
       "name": "MoviesDrive",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.12"
+      "version": "1.1.13"
     },
     {
       "author": "Converted",
@@ -632,5 +632,5 @@
       "version": "1.0.6"
     }
   ],
-  "version": "1.2.301"
+  "version": "1.2.302"
 }
