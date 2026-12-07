@@ -102,22 +102,6 @@
       "contentLanguage": [
         "en"
       ],
-      "description": "BingeBang movies and TV (bingebang.sx): ticket-signed player API, Arabic subs + addon English subs",
-      "enabled": true,
-      "filename": "providers/bingebang1.js",
-      "id": "bingebang",
-      "name": "BingeBang",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "version": "1.0.0"
-    },
-    {
-      "author": "Converted",
-      "contentLanguage": [
-        "en"
-      ],
       "description": "CastleTV movies and shows",
       "enabled": true,
       "filename": "providers/castletv15.js",
@@ -477,14 +461,14 @@
       ],
       "description": "ThugTV movies and TV (thugtv.st): direct HLS streams from its own servers Citadel and Prime",
       "enabled": true,
-      "filename": "providers/thugtv1.js",
+      "filename": "providers/thugtv2.js",
       "id": "thugtv",
       "name": "ThugTV",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "author": "Converted",
@@ -648,5 +632,5 @@
       "version": "1.0.6"
     }
   ],
-  "version": "1.2.299"
+  "version": "1.2.300"
 }
