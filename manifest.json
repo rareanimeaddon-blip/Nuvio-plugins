@@ -24,14 +24,14 @@
       ],
       "description": "4KHDHub direct links",
       "enabled": true,
-      "filename": "providers/fourkdhub15.js",
+      "filename": "providers/fourkdhub16.js",
       "id": "fourkdhub",
       "name": "4KHDHub",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.2.1"
+      "version": "1.2.2"
     },
     {
       "author": "Converted",
@@ -153,14 +153,14 @@
       ],
       "description": "Hindi/dual-audio movies & web series \u2014 IMDb-keyed, HubCloud/PixelDrain + direct files",
       "enabled": true,
-      "filename": "providers/dudefilms4.js",
+      "filename": "providers/dudefilms5.js",
       "id": "dudefilms",
       "name": "DudeFilms",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "author": "phisher98 (ported by Muse)",
@@ -202,14 +202,14 @@
       ],
       "description": "HDHub4u movies and shows",
       "enabled": true,
-      "filename": "providers/hdhub4u15.js",
+      "filename": "providers/hdhub4u16.js",
       "id": "hdhub4u",
       "name": "HDHub4u",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.5"
+      "version": "1.1.6"
     },
     {
       "author": "Muse",
@@ -219,14 +219,14 @@
       ],
       "description": "Hindi and dual-audio movies and series from v1.hindmovie.im, resolved to direct files via GDShine",
       "enabled": true,
-      "filename": "providers/hindmovies14.js",
+      "filename": "providers/hindmovies15.js",
       "id": "hindmovies",
       "name": "HindMovies",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.12"
+      "version": "1.1.13"
     },
     {
       "author": "Converted",
@@ -509,14 +509,14 @@
       ],
       "description": "VegaMovies movies and shows via V-Cloud",
       "enabled": true,
-      "filename": "providers/vegamovies6.js",
+      "filename": "providers/vegamovies7.js",
       "id": "vegamovies",
       "name": "VegaMovies",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.6"
+      "version": "1.0.7"
     },
     {
       "author": "Converted",
@@ -632,5 +632,5 @@
       "version": "1.0.6"
     }
   ],
-  "version": "1.2.302"
+  "version": "1.2.303"
 }
