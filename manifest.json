@@ -267,14 +267,14 @@
       ],
       "description": "MovieBox movies and shows",
       "enabled": true,
-      "filename": "providers/moviebox23.js",
+      "filename": "providers/moviebox24.js",
       "id": "moviebox",
       "name": "MovieBox",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.12"
+      "version": "1.1.13"
     },
     {
       "author": "Converted",
@@ -648,5 +648,5 @@
       "version": "1.0.6"
     }
   ],
-  "version": "1.2.307"
+  "version": "1.2.308"
 }
