@@ -267,14 +267,14 @@
       ],
       "description": "MovieBox movies and shows",
       "enabled": true,
-      "filename": "providers/moviebox24.js",
+      "filename": "providers/moviebox25.js",
       "id": "moviebox",
       "name": "MovieBox",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.13"
+      "version": "1.1.14"
     },
     {
       "author": "Converted",
@@ -508,14 +508,14 @@
       ],
       "description": "Watched movies and TV (watched.cx): direct streams from its own VOD API servers Vega, Phoenix, Iris and Raf",
       "enabled": true,
-      "filename": "providers/watched3.js",
+      "filename": "providers/watched2.js",
       "id": "watched",
       "name": "Watched",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.2"
+      "version": "1.0.1"
     },
     {
       "author": "CNCVerse (ported)",
