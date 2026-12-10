@@ -638,15 +638,15 @@
       ],
       "description": "ZXCStream movies and shows via VidBolt resolve",
       "enabled": true,
-      "filename": "providers/zxcstream6.js",
+      "filename": "providers/zxcstream7.js",
       "id": "zxcstream",
       "name": "ZXCStream",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.6"
+      "version": "1.0.7"
     }
   ],
-  "version": "1.2.314"
+  "version": "1.2.315"
 }
