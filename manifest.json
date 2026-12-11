@@ -508,14 +508,14 @@
       ],
       "description": "Watched movies and TV (watched.cx): direct streams from its own VOD API servers Vega, Phoenix, Iris and Raf",
       "enabled": true,
-      "filename": "providers/watched4.js",
+      "filename": "providers/watched5.js",
       "id": "watched",
       "name": "Watched",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "author": "CNCVerse (ported)",
@@ -648,5 +648,5 @@
       "version": "1.0.7"
     }
   ],
-  "version": "1.2.316"
+  "version": "1.2.317"
 }
