@@ -359,6 +359,23 @@
     {
       "author": "Converted",
       "contentLanguage": [
+        "en",
+        "hi"
+      ],
+      "description": "NxSha movies and TV (web.nxsha.app): direct streams from its own servers Mahalala, Nitro, Awsind and Icemango, all audio tracks and qualities",
+      "enabled": true,
+      "filename": "providers/nxsha1.js",
+      "id": "nxsha",
+      "name": "NxSha",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "author": "Converted",
+      "contentLanguage": [
         "en"
       ],
       "description": "OneTouchTV movies and shows",
@@ -632,5 +649,5 @@
       "version": "1.0.7"
     }
   ],
-  "version": "1.2.318"
+  "version": "1.2.319"
 }
