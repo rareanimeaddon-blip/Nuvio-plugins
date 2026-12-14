@@ -40,14 +40,14 @@
       ],
       "description": "AniDisk anime streams via Hydrax",
       "enabled": true,
-      "filename": "providers/anidisk17.js",
+      "filename": "providers/anidisk18.js",
       "id": "anidisk",
       "name": "AniDisk",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.16"
+      "version": "1.0.17"
     },
     {
       "author": "phisher98",
@@ -649,5 +649,5 @@
       "version": "1.0.8"
     }
   ],
-  "version": "1.2.327"
+  "version": "1.2.328"
 }
