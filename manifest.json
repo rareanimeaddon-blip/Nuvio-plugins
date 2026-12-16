@@ -8,14 +8,14 @@
       ],
       "description": "111477 direct .mkv file index",
       "enabled": true,
-      "filename": "providers/1114778.js",
+      "filename": "providers/1114779.js",
       "id": "111477",
       "name": "111477",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.7"
+      "version": "1.0.8"
     },
     {
       "author": "phisher98 (adapted)",
@@ -136,14 +136,14 @@
       ],
       "description": "CNO movies and shows via cno.to (HLS)",
       "enabled": true,
-      "filename": "providers/cno14.js",
+      "filename": "providers/cno15.js",
       "id": "cno",
       "name": "CNO",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "author": "Muse",
@@ -478,14 +478,14 @@
       ],
       "description": "ThugTV movies and TV (thugtv.st): direct HLS streams from its own servers Citadel and Prime",
       "enabled": true,
-      "filename": "providers/thugtv7.js",
+      "filename": "providers/thugtv8.js",
       "id": "thugtv",
       "name": "ThugTV",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.6"
+      "version": "1.0.7"
     },
     {
       "author": "Converted",
@@ -649,5 +649,5 @@
       "version": "1.0.8"
     }
   ],
-  "version": "1.2.329"
+  "version": "1.2.331"
 }
