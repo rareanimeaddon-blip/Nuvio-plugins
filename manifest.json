@@ -574,14 +574,14 @@
       ],
       "description": "Vidy (vidy.st) \u2014 movies & TV via 18 city servers, up to 2160p",
       "enabled": true,
-      "filename": "providers/vidy6.js",
+      "filename": "providers/vidy7.js",
       "id": "vidy",
       "name": "Vidy",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.6"
+      "version": "1.0.7"
     },
     {
       "author": "Converted",
@@ -590,14 +590,14 @@
       ],
       "description": "Streams from Vivarium (vivarium.st): movies and TV via HMAC-signed API \u2014 servers Hades, Hemera, Hyperion, Nyx, Orion, Poseidon, Tethys, Theia, Tyche, plus dub languages.",
       "enabled": true,
-      "filename": "providers/vivarium13.js",
+      "filename": "providers/vivarium14.js",
       "id": "vivarium",
       "name": "Vivarium",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.14"
+      "version": "1.0.15"
     },
     {
       "author": "Converted",
@@ -649,5 +649,5 @@
       "version": "1.0.8"
     }
   ],
-  "version": "1.2.333"
+  "version": "1.2.334"
 }
