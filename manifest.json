@@ -444,7 +444,7 @@
       ],
       "description": "ShowBox movies and shows",
       "enabled": true,
-      "filename": "providers/showbox12.js",
+      "filename": "providers/showbox13.js",
       "hasSettings": true,
       "id": "showbox",
       "name": "ShowBox",
@@ -452,7 +452,7 @@
         "movie",
         "tv"
       ],
-      "version": "1.1.8"
+      "version": "1.1.9"
     },
     {
       "author": "Converted",
@@ -574,14 +574,14 @@
       ],
       "description": "Vidy (vidy.st) \u2014 movies & TV via 18 city servers, up to 2160p",
       "enabled": true,
-      "filename": "providers/vidy5.js",
+      "filename": "providers/vidy6.js",
       "id": "vidy",
       "name": "Vidy",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.5"
+      "version": "1.0.6"
     },
     {
       "author": "Converted",
@@ -590,14 +590,14 @@
       ],
       "description": "Streams from Vivarium (vivarium.st): movies and TV via HMAC-signed API \u2014 servers Hades, Hemera, Hyperion, Nyx, Orion, Poseidon, Tethys, Theia, Tyche, plus dub languages.",
       "enabled": true,
-      "filename": "providers/vivarium12.js",
+      "filename": "providers/vivarium13.js",
       "id": "vivarium",
       "name": "Vivarium",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.13"
+      "version": "1.0.14"
     },
     {
       "author": "Converted",
@@ -649,5 +649,5 @@
       "version": "1.0.8"
     }
   ],
-  "version": "1.2.332"
+  "version": "1.2.333"
 }
