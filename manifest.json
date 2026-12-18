@@ -606,14 +606,14 @@
       ],
       "description": "XPass movies and shows",
       "enabled": true,
-      "filename": "providers/xpass18.js",
+      "filename": "providers/xpass19.js",
       "id": "xpass",
       "name": "XPass",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.4.5"
+      "version": "1.4.6"
     },
     {
       "author": "phisher98 (ported)",
@@ -649,5 +649,5 @@
       "version": "1.0.8"
     }
   ],
-  "version": "1.2.337"
+  "version": "1.2.338"
 }
