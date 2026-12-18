@@ -8,14 +8,14 @@
       ],
       "description": "111477 direct .mkv file index",
       "enabled": true,
-      "filename": "providers/1114779.js",
+      "filename": "providers/11147710.js",
       "id": "111477",
       "name": "111477",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.8"
+      "version": "1.0.9"
     },
     {
       "author": "phisher98 (adapted)",
@@ -24,14 +24,14 @@
       ],
       "description": "4KHDHub direct links",
       "enabled": true,
-      "filename": "providers/fourkdhub18.js",
+      "filename": "providers/fourkdhub19.js",
       "id": "fourkdhub",
       "name": "4KHDHub",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.2.4"
+      "version": "1.2.5"
     },
     {
       "author": "Converted",
@@ -40,14 +40,14 @@
       ],
       "description": "AniDisk anime streams via Hydrax",
       "enabled": true,
-      "filename": "providers/anidisk18.js",
+      "filename": "providers/anidisk19.js",
       "id": "anidisk",
       "name": "AniDisk",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.17"
+      "version": "1.0.18"
     },
     {
       "author": "phisher98",
@@ -104,14 +104,14 @@
       ],
       "description": "CastleTV movies and shows",
       "enabled": true,
-      "filename": "providers/castletv17.js",
+      "filename": "providers/castletv18.js",
       "id": "castletv",
       "name": "CastleTV",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.7"
+      "version": "1.1.8"
     },
     {
       "author": "Converted",
@@ -202,14 +202,14 @@
       ],
       "description": "HDHub4u movies and shows",
       "enabled": true,
-      "filename": "providers/hdhub4u18.js",
+      "filename": "providers/hdhub4u19.js",
       "id": "hdhub4u",
       "name": "HDHub4u",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.8"
+      "version": "1.1.10"
     },
     {
       "author": "Muse",
@@ -219,14 +219,14 @@
       ],
       "description": "Hindi and dual-audio movies and series from v1.hindmovie.im, resolved to direct files via GDShine",
       "enabled": true,
-      "filename": "providers/hindmovies17.js",
+      "filename": "providers/hindmovies18.js",
       "id": "hindmovies",
       "name": "HindMovies",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.15"
+      "version": "1.1.16"
     },
     {
       "author": "Converted",
@@ -267,14 +267,14 @@
       ],
       "description": "MovieBox movies and shows",
       "enabled": true,
-      "filename": "providers/moviebox29.js",
+      "filename": "providers/moviebox30.js",
       "id": "moviebox",
       "name": "MovieBox",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.18"
+      "version": "1.1.19"
     },
     {
       "author": "Converted",
@@ -299,14 +299,14 @@
       ],
       "description": "MoviesDrive movies and shows",
       "enabled": true,
-      "filename": "providers/moviesdrive17.js",
+      "filename": "providers/moviesdrive18.js",
       "id": "moviesdrive",
       "name": "MoviesDrive",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.16"
+      "version": "1.1.17"
     },
     {
       "author": "Converted",
@@ -315,14 +315,14 @@
       ],
       "description": "MultiMovies movies and shows",
       "enabled": true,
-      "filename": "providers/multimovies18.js",
+      "filename": "providers/multimovies19.js",
       "id": "multimovies",
       "name": "MultiMovies",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.9"
+      "version": "1.1.10"
     },
     {
       "author": "Converted",
@@ -396,14 +396,14 @@
       ],
       "description": "PirateXPlay movies and shows",
       "enabled": true,
-      "filename": "providers/piratexplay25.js",
+      "filename": "providers/piratexplay26.js",
       "id": "piratexplay",
       "name": "PirateXPlay",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.25"
+      "version": "1.0.26"
     },
     {
       "author": "Converted",
@@ -526,14 +526,14 @@
       ],
       "description": "VegaMovies movies and shows via V-Cloud",
       "enabled": true,
-      "filename": "providers/vegamovies9.js",
+      "filename": "providers/vegamovies10.js",
       "id": "vegamovies",
       "name": "VegaMovies",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.9"
+      "version": "1.0.10"
     },
     {
       "author": "Converted",
@@ -606,14 +606,14 @@
       ],
       "description": "XPass movies and shows",
       "enabled": true,
-      "filename": "providers/xpass17.js",
+      "filename": "providers/xpass18.js",
       "id": "xpass",
       "name": "XPass",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.4.3"
+      "version": "1.4.5"
     },
     {
       "author": "phisher98 (ported)",
@@ -649,5 +649,5 @@
       "version": "1.0.8"
     }
   ],
-  "version": "1.2.336"
+  "version": "1.2.337"
 }
