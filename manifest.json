@@ -185,7 +185,7 @@
       ],
       "description": "GramCinema movies and shows via CinemaTV",
       "enabled": true,
-      "filename": "providers/gramcinema10.js",
+      "filename": "providers/gramcinema11.js",
       "hasSettings": true,
       "id": "gramcinema",
       "name": "GramCinema",
@@ -193,7 +193,7 @@
         "movie",
         "tv"
       ],
-      "version": "1.1.5"
+      "version": "1.1.6"
     },
     {
       "author": "Converted",
@@ -649,5 +649,5 @@
       "version": "1.0.8"
     }
   ],
-  "version": "1.2.338"
+  "version": "1.2.339"
 }
