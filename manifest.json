@@ -136,14 +136,14 @@
       ],
       "description": "CNO movies and shows via cno.to (HLS)",
       "enabled": true,
-      "filename": "providers/cno16.js",
+      "filename": "providers/cno17.js",
       "id": "cno",
       "name": "CNO",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.5"
+      "version": "1.0.6"
     },
     {
       "author": "Muse",
@@ -667,5 +667,5 @@
       "version": "1.0.8"
     }
   ],
-  "version": "1.2.346"
+  "version": "1.2.347"
 }
