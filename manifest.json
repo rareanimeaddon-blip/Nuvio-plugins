@@ -349,14 +349,14 @@
       ],
       "description": "MovieBlast movies and shows via its app API, direct signed links",
       "enabled": true,
-      "filename": "providers/movieblast2.js",
+      "filename": "providers/movieblast3.js",
       "id": "movieblast",
       "name": "MovieBlast",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "author": "Converted",
@@ -667,5 +667,5 @@
       "version": "1.0.8"
     }
   ],
-  "version": "1.2.345"
+  "version": "1.2.346"
 }
