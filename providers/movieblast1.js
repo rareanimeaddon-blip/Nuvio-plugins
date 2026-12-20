@@ -1,0 +1,455 @@
+/* __FETCH_RETRY_PRELUDE__ v5 (webOS TV): the TV plugin fetch service
+   intermittently returns status-0 transport failures, sometimes in
+   host-specific dead windows lasting tens of seconds. Wrap the global
+   fetch: retry a rejection or status-0 up to 4 attempts with SHORT
+   spin pauses (0.3/0.9/2s, ~3.2s span, no timers exist in the guest).
+   Longer window-spanning is left to the chain-retry postlude, which
+   re-runs the whole provider chain seconds later. v3's ~31s ladder
+   blew the per-provider budget on long chains; v4's instant retries
+   all landed inside dead windows and regressed medium chains. */
+(function () {
+  try {
+    var cur = (typeof fetch !== "undefined") ? fetch : null;
+    if (!cur || cur.__nuvioRetry) return;
+    var raw = cur;
+    var PAUSES = [300, 900, 2000];
+    function spin(ms) { var t = Date.now(); while (Date.now() - t < ms) {} }
+    var wrapped = function (url, opts) {
+      var tries = 0;
+      var attempt = function () {
+        tries++;
+        return raw(url, opts).then(function (r) {
+          if (r && r.status === 0 && tries < 4) { spin(PAUSES[tries - 1]); return attempt(); }
+          return r;
+        }, function (e) {
+          if (tries < 4) { spin(PAUSES[tries - 1]); return attempt(); }
+          throw e;
+        });
+      };
+      return attempt();
+    };
+    wrapped.__nuvioRetry = true;
+    try { fetch = wrapped; } catch (e) {}
+    if (typeof globalThis !== "undefined") { try { globalThis.fetch = wrapped; } catch (e) {} }
+  } catch (e) {}
+})();
+
+// MovieBlast scraper for Nuvio — v1.0.0 (2026-12-20)
+// Converted from user-uploaded MovieBlast.cs3 (phisher98 CloudStream):
+// own app API (search -> media/detail | series/show -> videos[]),
+// direct signed links (HMAC-SHA256 ?verify=, as in the cs3
+// generateSignedUrl). Exact title gate v3 + detail tmdb_id check.
+// Pure QuickJS: no timers/TextEncoder/WebCrypto/Node APIs.
+
+var TMDB_API_KEY = "5f39fd16e987a9e3fce30d55cf09b438";
+var MB_BASE = "https://app.cloud-mb.xyz";
+var MB_TOKEN = "jdvhhjv255vghhghdhvfch2565656jhdcghfdf";
+var MB_APP = "com.movieblast";
+var MB_HASH = "86dc03244adddb3cbedbf0ae36074a736ee293a64774b18e82a6244eafd0df30";
+var MB_SECRET = "GJ8reydarI7Jqat9rvbAJKNQ9gY4DoEQF2H5nfuI1gi";
+var MB_UA = "MovieBlast/2.6 (Android 15; sdk_gphone64_x86_64; google)";
+var MB_HEADERS = {
+  "User-Agent": MB_UA,
+  "Accept": "application/json",
+  "Accept-Language": "en-US,en;q=0.5",
+  "x-request-x": MB_APP
+};
+var MB_SEARCH_HEADERS = {
+  "User-Agent": MB_UA,
+  "Accept": "application/json",
+  "Accept-Language": "en-US,en;q=0.5",
+  "x-request-x": MB_APP,
+  "hash256": MB_HASH,
+  "packagename": MB_APP
+};
+
+function fetchWithTimeout(url, options, timeoutMs) { return fetch(url, options || {}); }
+function getJson(url, headers) {
+  return fetch(url, { headers: headers }).then(function (res) {
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  });
+}
+
+// ---- pure-JS HMAC-SHA256 (signed playback URLs) ----
+function mbUtf8(str) {
+  var out = [];
+  str = String(str);
+  for (var i = 0; i < str.length; i++) {
+    var cp = str.codePointAt(i);
+    if (cp > 0xffff) i++;
+    if (cp < 0x80) out.push(cp);
+    else if (cp < 0x800) out.push(0xc0 | (cp >> 6), 0x80 | (cp & 0x3f));
+    else if (cp < 0x10000) out.push(0xe0 | (cp >> 12), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+    else out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3f), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+  }
+  return out;
+}
+function mbHmacSha256(keyStr, msgStr) {
+  var key = mbUtf8(keyStr);
+  if (key.length > 64) key = Array.prototype.slice.call(sha256BytesPure(key));
+  while (key.length < 64) key.push(0);
+  var ipad = [], opad = [], i;
+  for (i = 0; i < 64; i++) { ipad.push(key[i] ^ 0x36); opad.push(key[i] ^ 0x5c); }
+  var inner = sha256BytesPure(ipad.concat(mbUtf8(msgStr)));
+  return sha256BytesPure(opad.concat(Array.prototype.slice.call(inner)));
+}
+function mbB64(bytes) {
+  var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  var out = "";
+  for (var i = 0; i < bytes.length; i += 3) {
+    var a = bytes[i], b = i + 1 < bytes.length ? bytes[i + 1] : 0, c = i + 2 < bytes.length ? bytes[i + 2] : 0;
+    out += chars.charAt(a >> 2) + chars.charAt(((a & 3) << 4) | (b >> 4));
+    out += i + 1 < bytes.length ? chars.charAt(((b & 15) << 2) | (c >> 6)) : "=";
+    out += i + 2 < bytes.length ? chars.charAt(c & 63) : "=";
+  }
+  return out;
+}
+function mbSignedUrl(urlStr) {
+  try {
+    var path = String(urlStr).replace(/^https?:\/\/[^\/]+/, "").split("?")[0];
+    var ts = String(Math.floor(Date.now() / 1000));
+    var sig = mbB64(mbHmacSha256(MB_SECRET, path + ts));
+    return urlStr + (urlStr.indexOf("?") === -1 ? "?" : "&") + "verify=" + ts + "-" + encodeURIComponent(sig);
+  } catch (e) { return urlStr; }
+}
+function mbQuality(server) {
+  var s = String(server || "");
+  if (/2160|4k/i.test(s)) return "2160p";
+  if (/1440/i.test(s)) return "1440p";
+  if (/1080/i.test(s)) return "1080p";
+  if (/720/i.test(s)) return "720p";
+  if (/480/i.test(s)) return "480p";
+  if (/360/i.test(s)) return "360p";
+  return "Unknown";
+}
+
+// __EXACT_TITLE_GATE__ v3 (2026-11-25): the old pickBest used a Dice
+// score with a 0.4 threshold — 40% word overlap accepted, so a
+// wrong-but-similar title could win (e.g. "The Matrix Reloaded" for
+// "The Matrix"), and the pick call passed no year, so the year penalty
+// never applied. The gate is now exact: a post is accepted ONLY when
+// its normalized title EQUALS the TMDB title (or a TMDB alternative
+// title). No substring, no prefix, no score threshold, no best-of-fuzzy
+// fallback — a title the site does not carry returns [] (honest 0).
+// Normalization: lowercase, & -> and, non-alphanumerics -> space,
+// collapse spaces, strip a leading the/a/an. A post that carries a year
+// must match the TMDB year within 1 for movies, within 2 for series
+// (multi-year runs); a post with no year is not year-checked.
+function normTitle(s) {
+  var t = String(s || "").toLowerCase();
+  t = t.replace(/&amp;/g, "and").replace(/&/g, "and");
+  t = t.replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+  t = t.replace(/^(the|a|an)\s+/, "");
+  return t;
+}
+function titlesEqual(a, b) {
+  var na = normTitle(a), nb = normTitle(b);
+  return !!na && !!nb && na === nb;
+}
+function rowYear(row) {
+  var y = row.year || row.releaseYear || row.release_year || null;
+  if (y) { var m = /(\d{4})/.exec(String(y)); if (m) return parseInt(m[1], 10); }
+  var d = row.releaseDate || row.release_date || row.firstAirDate || "";
+  if (d) { var m2 = /(\d{4})/.exec(String(d)); if (m2) return parseInt(m2[1], 10); }
+  return null;
+}
+// Gate-safe alias recall: TMDB /alternative_titles, Latin-script only,
+// shortest first, cap 4, each tried through the SAME exact gate.
+function tmdbAltTitles(tmdbId, mediaType) {
+  var kind = mediaType === "tv" ? "tv" : "movie";
+  return fetchWithTimeout(
+    "https://api.themoviedb.org/3/" + kind + "/" + tmdbId + "/alternative_titles?api_key=" + TMDB_API_KEY,
+    {}, 10000
+  ).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j) return [];
+      var list = j.titles || j.results || [];
+      var out = [], seen = {};
+      for (var i = 0; i < list.length; i++) {
+        var t = String((list[i] && (list[i].title || list[i].name)) || "").trim();
+        if (!t || seen[t]) continue;
+        // Latin-script only: reject CJK / Cyrillic / Arabic / Hebrew ranges.
+        if (/[\u0400-\u04FF\u4E00-\u9FFF\u0600-\u06FF\u0590-\u05FF\u0E00-\u0E7F\u3040-\u30FF]/.test(t)) continue;
+        if (!/[a-zA-Z]/.test(t)) continue;
+        seen[t] = true; out.push(t);
+      }
+      out.sort(function (a, b) { return a.length - b.length; });
+      return out.slice(0, 4);
+    })
+    .catch(function () { return []; });
+}
+
+function tmdbAltTitles(tmdbId, mediaType) {
+  var kind = mediaType === "tv" ? "tv" : "movie";
+  return fetch("https://api.themoviedb.org/3/" + kind + "/" + tmdbId + "/alternative_titles?api_key=" + TMDB_API_KEY,
+    { headers: { "Accept": "application/json", "Accept-Language": "en-US,en;q=0.5", "User-Agent": MB_UA } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j) return [];
+      var list = j.titles || j.results || [], out = [], seen = {};
+      for (var i = 0; i < list.length; i++) {
+        var t = String((list[i] && (list[i].title || list[i].name)) || "").trim();
+        if (!t || seen[t]) continue;
+        if (/[\u0400-\u04FF\u4E00-\u9FFF\u0600-\u06FF\u0590-\u05FF\u0E00-\u0E7F\u3040-\u30FF]/.test(t)) continue;
+        if (!/[a-zA-Z]/.test(t)) continue;
+        seen[t] = true; out.push(t);
+      }
+      out.sort(function (a, b) { return a.length - b.length; });
+      return out.slice(0, 4);
+    }).catch(function () { return []; });
+}
+function tmdbMeta(tmdbId, mediaType) {
+  var kind = mediaType === "tv" ? "tv" : "movie";
+  return fetch("https://api.themoviedb.org/3/" + kind + "/" + tmdbId + "?api_key=" + TMDB_API_KEY,
+    { headers: { "Accept": "application/json", "Accept-Language": "en-US,en;q=0.5", "User-Agent": MB_UA } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j || !(j.title || j.name)) return null;
+      var d = j.release_date || j.first_air_date || "";
+      var meta = { title: j.title || j.name, year: d ? parseInt(d.slice(0, 4), 10) : null };
+      meta.aliasesP = tmdbAltTitles(tmdbId, mediaType);
+      return meta;
+    }).catch(function () { return null; });
+}
+function mbSearch(name) {
+  return getJson(MB_BASE + "/api/search/" + encodeURIComponent(name) + "/" + MB_TOKEN, MB_SEARCH_HEADERS)
+    .then(function (j) { return (j && j.search) || []; })
+    .catch(function () { return []; });
+}
+function mbFindExact(name, meta, mediaType) {
+  return mbSearch(name).then(function (items) {
+    var tol = mediaType === "tv" ? 2 : 1;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var type = String(it.type || "").toLowerCase();
+      var isSeries = type.indexOf("serie") !== -1 || type === "tv";
+      if (mediaType === "tv" && !isSeries) continue;
+      if (mediaType !== "tv" && isSeries) continue;
+      if (!titlesEqual(it.name || it.title, name)) continue;
+      if (meta.year) {
+        var ry = rowYear({ release_date: it.release_date || it.first_air_date, year: it.year });
+        if (ry && Math.abs(ry - meta.year) > tol) continue;
+      }
+      return it;
+    }
+    return null;
+  });
+}
+
+function formatStreamSize(o) {
+  try {
+    o = o || {};
+    function str(v) { return (v === undefined || v === null) ? "" : String(v).trim(); }
+    function langName(v) {
+      var k = str(v).toLowerCase();
+      var map = { en: "English", eng: "English", english: "English", hi: "Hindi", hin: "Hindi", hindi: "Hindi",
+        es: "Spanish", fr: "French", de: "German", it: "Italian", pt: "Portuguese", ru: "Russian",
+        ar: "Arabic", bn: "Bengali", zh: "Chinese", ja: "Japanese", ko: "Korean", ta: "Tamil", te: "Telugu",
+        ml: "Malayalam", mr: "Marathi", pa: "Punjabi", ur: "Urdu", id: "Indonesian", ms: "Malay",
+        vi: "Vietnamese", th: "Thai", tl: "Filipino", nl: "Dutch", sv: "Swedish", da: "Danish",
+        fi: "Finnish", no: "Norwegian", pl: "Polish", tr: "Turkish", uk: "Ukrainian", cs: "Czech",
+        el: "Greek", he: "Hebrew", ro: "Romanian", hu: "Hungarian" };
+      if (map[k]) return map[k];
+      return str(v);
+    }
+    var lines = [];
+    var title = str(o.title);
+    if (title) {
+      var t = "🎬 " + title;
+      var year = str(o.year);
+      if (year) t += " (" + year + ")";
+      lines.push(t);
+    }
+    if (o.season !== undefined && o.season !== null && String(o.season) !== "" &&
+        o.episode !== undefined && o.episode !== null && String(o.episode) !== "")
+      lines.push("📂 Season " + o.season + " • 🎞️ Episode " + o.episode);
+    var q = str(o.quality);
+    if (q && q.toLowerCase() !== "unknown") lines.push("💎 " + q);
+    var rt = o.runtime;
+    var rtMin = 0;
+    if (typeof rt === "number" && rt > 0) rtMin = Math.round(rt);
+    else if (typeof rt === "string" && /^\d+$/.test(rt.trim())) rtMin = parseInt(rt.trim(), 10);
+    if (rtMin > 0) {
+      var rh = Math.floor(rtMin / 60), rm = rtMin % 60;
+      lines.push("⏱️ " + (rh > 0 ? rh + "h " + (rm < 10 ? "0" : "") + rm + "m" : rm + "m"));
+    }
+    var audio = o.audio;
+    if (Array.isArray(audio)) audio = audio.filter(function (a) { return str(a); }).join(" / ");
+    audio = str(audio);
+    if (audio && audio.toLowerCase() !== "unknown") lines.push("🔊 " + audio);
+    var size = str(o.size);
+    if (size) lines.push("💾 " + size);
+    var server = str(o.server);
+    if (!server && str(o.url)) {
+      var h = str(o.url).split("/")[2] || "";
+      server = h.replace(/^www\./, "");
+    }
+    if (server) lines.push("🗄️ " + server);
+    var subs = o.subtitles;
+    var langs = [];
+    if (Array.isArray(subs)) {
+      for (var i = 0; i < subs.length; i++) {
+        var lg = (subs[i] && typeof subs[i] === "object") ? (subs[i].language || subs[i].name) : subs[i];
+        lg = langName(lg);
+        if (lg && langs.indexOf(lg) === -1) langs.push(lg);
+      }
+    } else if (typeof subs === "string" && str(subs)) { langs = [langName(subs)]; }
+    if (langs.length) {
+      var shown = langs.slice(0, 3).join(", ");
+      if (langs.length > 3) shown += " +" + (langs.length - 3) + " more";
+      lines.push("💬 " + shown);
+    }
+    return lines.join("\n");
+  } catch (e) { return ""; }
+}
+function mbQualityRank(q) {
+  var s = String(q || "").toLowerCase();
+  if (/4k|2160|uhd/.test(s)) return 2160;
+  var m = s.match(/(\d{3,4})/);
+  if (m) return parseInt(m[1], 10);
+  if (/hd/.test(s)) return 720;
+  if (/sd/.test(s)) return 480;
+  return 0;
+}
+function mbSortByQuality(rows) {
+  return rows.map(function (r, i) { return { r: r, i: i }; }).sort(function (a, b) {
+    var d = mbQualityRank(b.r.quality) - mbQualityRank(a.r.quality);
+    return d !== 0 ? d : a.i - b.i;
+  }).map(function (x) { return x.r; });
+}
+// The Nuvio phone app re-sorts each provider's rows alphabetically by
+// description text (quality first), which flips highest-first into
+// lowest-first. Prefixing the quality label with invisible spaces —
+// more spaces for higher quality — makes that alphabetical sort land
+// highest-first again. Labels still read normally; the TV app keeps
+// provider order and is unaffected.
+function mbPrefixQuality(rows) {
+  (rows || []).forEach(function (r) {
+    if (!r || r.quality == null || String(r.quality) === "") return;
+    var rank = mbQualityRank(r.quality);
+    var n = rank > 2160 ? 7 : rank >= 2160 ? 6 : rank >= 1080 ? 5
+      : rank >= 720 ? 4 : rank >= 480 ? 3 : rank >= 360 ? 2 : rank > 0 ? 1 : 0;
+    var pad = "";
+    for (var i = 0; i < n; i++) pad += " ";
+    r.quality = pad + r.quality;
+  });
+  return rows;
+}
+
+
+function getStreams(tmdbId, mediaType, season, episode) {
+  var isTv = mediaType === "tv";
+  return tmdbMeta(tmdbId, mediaType).then(function (meta) {
+    if (!meta) return [];
+    return mbFindExact(meta.title, meta, mediaType).then(function (match) {
+      if (match) return match;
+      return meta.aliasesP.then(function (aliases) {
+        var chain = Promise.resolve(null);
+        aliases.forEach(function (alias) {
+          chain = chain.then(function (found) {
+            return found || mbFindExact(alias, meta, mediaType);
+          });
+        });
+        return chain;
+      });
+    }).then(function (match) {
+      if (!match) return [];
+      var path = isTv ? "series/show" : "media/detail";
+      return getJson(MB_BASE + "/api/" + path + "/" + match.id + "/" + MB_TOKEN, MB_HEADERS)
+        .then(function (detail) {
+          if (!detail) return [];
+          if (detail.tmdb_id != null && String(detail.tmdb_id) !== String(tmdbId)) return [];
+          var videos = [];
+          if (isTv) {
+            var seasons = detail.seasons || [];
+            for (var i = 0; i < seasons.length; i++) {
+              if (Number(seasons[i].season_number) !== Number(season)) continue;
+              var eps = seasons[i].episodes || [];
+              for (var k = 0; k < eps.length; k++) {
+                if (Number(eps[k].episode_number) === Number(episode)) videos = eps[k].videos || [];
+              }
+            }
+          } else {
+            videos = detail.videos || [];
+          }
+          var seen = {}, rows = [];
+          videos.forEach(function (vid) {
+            var raw = String((vid && vid.link) || "").trim();
+            if (!raw) return;
+            var url = /^https?:\/\//i.test(raw) ? raw : "https://" + raw.replace(/^\/+/, "");
+            if (seen[url]) return;
+            seen[url] = true;
+            var quality = mbQuality(vid.server);
+            var host = (url.split("/")[2] || "").replace(/^www\./, "");
+            rows.push({
+              name: "MovieBlast",
+              title: "MovieBlast",
+              size: formatStreamSize({
+                title: meta.title, year: meta.year,
+                season: isTv ? season : null, episode: isTv ? episode : null,
+                quality: quality, runtime: isTv ? null : detail.runtime,
+                audio: vid.lang || null, server: host, url: url
+              }),
+              url: mbSignedUrl(url),
+              quality: quality,
+              type: "direct",
+              headers: {
+                "Accept-Encoding": "identity",
+                "Accept-Language": "en-US,en;q=0.5",
+                "Connection": "Keep-Alive",
+                "Icy-MetaData": "1",
+                "Referer": "MovieBlast",
+                "User-Agent": "MovieBlast",
+                "x-request-x": MB_APP
+              }
+            });
+          });
+          return mbPrefixQuality(mbSortByQuality(rows));
+        });
+    });
+  }).catch(function () { return []; });
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { getStreams: getStreams };
+} else {
+  global.MovieBlastScraperModule = { getStreams: getStreams };
+}
+
+/* __CHAIN_RETRY_POSTLUDE__ v2: in a full TV search, providers die when
+   the fetch service drops a hop or sits in a dead window. If a chain
+   comes back empty, re-run it - the re-run is naturally spaced by the
+   first attempt's own duration, which spans the short windows. Up to
+   3 attempts, gated on total elapsed (<20s for #2, <38s for #3) so a
+   slow provider never overruns the app budget. */
+(function () {
+  try {
+    var g = (typeof globalThis !== "undefined") ? globalThis : null;
+    var orig = null;
+    if (typeof module !== "undefined" && module.exports && typeof module.exports.getStreams === "function") orig = module.exports.getStreams;
+    else if (g && typeof g.getStreams === "function") orig = g.getStreams;
+    if (!orig || orig.__chainRetry) return;
+    var wrapped = function () {
+      var args = arguments;
+      var t0 = Date.now();
+      var tries = 0;
+      var run = function () {
+        tries++;
+        return Promise.resolve().then(function () { return orig.apply(null, args); }).then(function (res) {
+          var el = Date.now() - t0;
+          if (Array.isArray(res) && res.length === 0 && ((tries === 1 && el < 20000) || (tries === 2 && el < 38000))) return run();
+          return res;
+        }, function () {
+          var el = Date.now() - t0;
+          if ((tries === 1 && el < 20000) || (tries === 2 && el < 38000)) return run();
+          return [];
+        });
+      };
+      return run();
+    };
+    wrapped.__chainRetry = true;
+    if (typeof module !== "undefined" && module.exports) module.exports.getStreams = wrapped;
+    if (g) { try { g.getStreams = wrapped; } catch (e) {} }
+  } catch (e) {}
+})();
