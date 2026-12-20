@@ -343,6 +343,24 @@
     {
       "author": "Converted",
       "contentLanguage": [
+        "en",
+        "hi",
+        "te"
+      ],
+      "description": "MovieBlast movies and shows via its app API, direct signed links",
+      "enabled": true,
+      "filename": "providers/movieblast1.js",
+      "id": "movieblast",
+      "name": "MovieBlast",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "author": "Converted",
+      "contentLanguage": [
         "en"
       ],
       "description": "NetMirror movies and shows",
@@ -649,5 +667,5 @@
       "version": "1.0.8"
     }
   ],
-  "version": "1.2.343"
+  "version": "1.2.344"
 }
