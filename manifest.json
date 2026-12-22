@@ -606,22 +606,6 @@
       "contentLanguage": [
         "en"
       ],
-      "description": "Streams from Vivarium (vivarium.st): movies and TV via HMAC-signed API \u2014 servers Hades, Hemera, Hyperion, Nyx, Orion, Poseidon, Tethys, Theia, Tyche, plus dub languages.",
-      "enabled": true,
-      "filename": "providers/vivarium15.js",
-      "id": "vivarium",
-      "name": "Vivarium",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "version": "1.0.16"
-    },
-    {
-      "author": "Converted",
-      "contentLanguage": [
-        "en"
-      ],
       "description": "XPass movies and shows",
       "enabled": true,
       "filename": "providers/xpass20.js",
@@ -667,5 +651,5 @@
       "version": "1.0.9"
     }
   ],
-  "version": "1.2.351"
+  "version": "1.2.352"
 }
