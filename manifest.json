@@ -8,14 +8,14 @@
       ],
       "description": "111477 direct .mkv file index",
       "enabled": true,
-      "filename": "providers/11147710.js",
+      "filename": "providers/11147711.js",
       "id": "111477",
       "name": "111477",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.9"
+      "version": "1.0.10"
     },
     {
       "author": "phisher98 (adapted)",
@@ -267,14 +267,14 @@
       ],
       "description": "MovieBox movies and shows",
       "enabled": true,
-      "filename": "providers/moviebox30.js",
+      "filename": "providers/moviebox31.js",
       "id": "moviebox",
       "name": "MovieBox",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.19"
+      "version": "1.1.20"
     },
     {
       "author": "Converted",
@@ -315,14 +315,14 @@
       ],
       "description": "MultiMovies movies and shows",
       "enabled": true,
-      "filename": "providers/multimovies20.js",
+      "filename": "providers/multimovies21.js",
       "id": "multimovies",
       "name": "MultiMovies",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.12"
+      "version": "1.1.13"
     },
     {
       "author": "Converted",
@@ -651,5 +651,5 @@
       "version": "1.0.9"
     }
   ],
-  "version": "1.2.352"
+  "version": "1.2.353"
 }
