@@ -315,14 +315,14 @@
       ],
       "description": "MultiMovies movies and shows",
       "enabled": true,
-      "filename": "providers/multimovies19.js",
+      "filename": "providers/multimovies20.js",
       "id": "multimovies",
       "name": "MultiMovies",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.10"
+      "version": "1.1.12"
     },
     {
       "author": "Converted",
@@ -382,14 +382,14 @@
       ],
       "description": "NxSha movies and TV (web.nxsha.app): direct streams from its own servers Mahalala, Nitro, Awsind and Icemango, all audio tracks and qualities",
       "enabled": true,
-      "filename": "providers/nxsha6.js",
+      "filename": "providers/nxsha7.js",
       "id": "nxsha",
       "name": "NxSha",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.5"
+      "version": "1.0.6"
     },
     {
       "author": "Converted",
@@ -657,15 +657,15 @@
       ],
       "description": "ZXCStream movies and shows via VidBolt resolve",
       "enabled": true,
-      "filename": "providers/zxcstream8.js",
+      "filename": "providers/zxcstream9.js",
       "id": "zxcstream",
       "name": "ZXCStream",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.8"
+      "version": "1.0.9"
     }
   ],
-  "version": "1.2.348"
+  "version": "1.2.349"
 }
