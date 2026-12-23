@@ -365,14 +365,14 @@
       ],
       "description": "NetMirror movies and shows",
       "enabled": true,
-      "filename": "providers/netmirror25.js",
+      "filename": "providers/netmirror26.js",
       "id": "netmirror",
       "name": "NetMirror",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.3.5"
+      "version": "1.3.6"
     },
     {
       "author": "Converted",
@@ -382,14 +382,14 @@
       ],
       "description": "NxSha movies and TV (web.nxsha.app): direct streams from its own servers Mahalala, Nitro, Awsind and Icemango, all audio tracks and qualities",
       "enabled": true,
-      "filename": "providers/nxsha8.js",
+      "filename": "providers/nxsha9.js",
       "id": "nxsha",
       "name": "NxSha",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.7"
+      "version": "1.0.8"
     },
     {
       "author": "Converted",
@@ -651,5 +651,5 @@
       "version": "1.0.10"
     }
   ],
-  "version": "1.2.355"
+  "version": "1.2.356"
 }
