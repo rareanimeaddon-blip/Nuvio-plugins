@@ -8,14 +8,14 @@
       ],
       "description": "111477 direct .mkv file index",
       "enabled": true,
-      "filename": "providers/11147711.js",
+      "filename": "providers/11147712.js",
       "id": "111477",
       "name": "111477",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.10"
+      "version": "1.0.11"
     },
     {
       "author": "phisher98 (adapted)",
@@ -24,14 +24,14 @@
       ],
       "description": "4KHDHub direct links",
       "enabled": true,
-      "filename": "providers/fourkdhub20.js",
+      "filename": "providers/fourkdhub21.js",
       "id": "fourkdhub",
       "name": "4KHDHub",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.2.6"
+      "version": "1.2.7"
     },
     {
       "author": "Converted",
@@ -120,14 +120,14 @@
       ],
       "description": "CineJoy movies and shows",
       "enabled": true,
-      "filename": "providers/cinejoy18.js",
+      "filename": "providers/cinejoy19.js",
       "id": "cinejoy",
       "name": "CineJoy",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.9"
+      "version": "1.1.10"
     },
     {
       "author": "Converted",
@@ -136,14 +136,14 @@
       ],
       "description": "CNO movies and shows via cno.to (HLS)",
       "enabled": true,
-      "filename": "providers/cno18.js",
+      "filename": "providers/cno19.js",
       "id": "cno",
       "name": "CNO",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.7"
+      "version": "1.0.8"
     },
     {
       "author": "Muse",
@@ -185,7 +185,7 @@
       ],
       "description": "GramCinema movies and shows via CinemaTV",
       "enabled": true,
-      "filename": "providers/gramcinema11.js",
+      "filename": "providers/gramcinema12.js",
       "hasSettings": true,
       "id": "gramcinema",
       "name": "GramCinema",
@@ -193,7 +193,7 @@
         "movie",
         "tv"
       ],
-      "version": "1.1.6"
+      "version": "1.1.7"
     },
     {
       "author": "Converted",
@@ -202,14 +202,14 @@
       ],
       "description": "HDHub4u movies and shows",
       "enabled": true,
-      "filename": "providers/hdhub4u21.js",
+      "filename": "providers/hdhub4u22.js",
       "id": "hdhub4u",
       "name": "HDHub4u",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.12"
+      "version": "1.1.13"
     },
     {
       "author": "Muse",
@@ -315,14 +315,14 @@
       ],
       "description": "MultiMovies movies and shows",
       "enabled": true,
-      "filename": "providers/multimovies21.js",
+      "filename": "providers/multimovies22.js",
       "id": "multimovies",
       "name": "MultiMovies",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.13"
+      "version": "1.1.14"
     },
     {
       "author": "Converted",
@@ -430,14 +430,14 @@
       ],
       "description": "Purstream French VF/VOSTFR streams via its API",
       "enabled": true,
-      "filename": "providers/purstream8.js",
+      "filename": "providers/purstream9.js",
       "id": "purstream",
       "name": "Purstream",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.8"
+      "version": "1.0.9"
     },
     {
       "author": "Converted",
@@ -462,7 +462,7 @@
       ],
       "description": "ShowBox movies and shows",
       "enabled": true,
-      "filename": "providers/showbox16.js",
+      "filename": "providers/showbox17.js",
       "hasSettings": true,
       "id": "showbox",
       "name": "ShowBox",
@@ -470,7 +470,7 @@
         "movie",
         "tv"
       ],
-      "version": "1.1.12"
+      "version": "1.1.13"
     },
     {
       "author": "Converted",
@@ -527,14 +527,14 @@
       ],
       "description": "ToonWorld cartoons and anime",
       "enabled": true,
-      "filename": "providers/toonworld18.js",
+      "filename": "providers/toonworld19.js",
       "id": "toonworld",
       "name": "ToonWorld",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.17"
+      "version": "1.0.18"
     },
     {
       "author": "CNCVerse (ported)",
@@ -544,14 +544,14 @@
       ],
       "description": "VegaMovies movies and shows via V-Cloud",
       "enabled": true,
-      "filename": "providers/vegamovies11.js",
+      "filename": "providers/vegamovies12.js",
       "id": "vegamovies",
       "name": "VegaMovies",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.11"
+      "version": "1.0.12"
     },
     {
       "author": "Converted",
@@ -573,13 +573,13 @@
       "id": "vidlink",
       "name": "VidLink",
       "description": "VidLink movies and shows",
-      "version": "1.0.12",
+      "version": "1.0.13",
       "author": "phisher98 (adapted)",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/vidlink11.js",
+      "filename": "providers/vidlink12.js",
       "enabled": true,
       "contentLanguage": [
         "en"
@@ -651,5 +651,5 @@
       "version": "1.0.10"
     }
   ],
-  "version": "1.2.360"
+  "version": "1.2.361"
 }
