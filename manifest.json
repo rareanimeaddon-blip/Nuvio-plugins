@@ -120,14 +120,14 @@
       ],
       "description": "CineJoy movies and shows",
       "enabled": true,
-      "filename": "providers/cinejoy17.js",
+      "filename": "providers/cinejoy18.js",
       "id": "cinejoy",
       "name": "CineJoy",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.8"
+      "version": "1.1.9"
     },
     {
       "author": "Converted",
@@ -398,14 +398,14 @@
       ],
       "description": "OneTouchTV movies and shows",
       "enabled": true,
-      "filename": "providers/onetouchtv17.js",
+      "filename": "providers/onetouchtv18.js",
       "id": "onetouchtv",
       "name": "OneTouchTV",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.16"
+      "version": "1.1.17"
     },
     {
       "author": "Converted",
@@ -496,14 +496,14 @@
       ],
       "description": "ThugTV movies and TV (thugtv.st): direct HLS streams from its own servers Citadel and Prime",
       "enabled": true,
-      "filename": "providers/thugtv9.js",
+      "filename": "providers/thugtv10.js",
       "id": "thugtv",
       "name": "ThugTV",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.8"
+      "version": "1.0.9"
     },
     {
       "author": "Converted",
@@ -651,5 +651,5 @@
       "version": "1.0.10"
     }
   ],
-  "version": "1.2.357"
+  "version": "1.2.358"
 }
