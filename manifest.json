@@ -382,14 +382,14 @@
       ],
       "description": "NxSha movies and TV (web.nxsha.app): direct streams from its own servers Mahalala, Nitro, Awsind and Icemango, all audio tracks and qualities",
       "enabled": true,
-      "filename": "providers/nxsha9.js",
+      "filename": "providers/nxsha10.js",
       "id": "nxsha",
       "name": "NxSha",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.8"
+      "version": "1.0.9"
     },
     {
       "author": "Converted",
@@ -651,5 +651,5 @@
       "version": "1.0.10"
     }
   ],
-  "version": "1.2.358"
+  "version": "1.2.359"
 }
