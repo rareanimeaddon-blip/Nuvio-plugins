@@ -146,6 +146,22 @@
       "version": "1.0.11"
     },
     {
+      "author": "replitfree6-lang (adapted)",
+      "contentLanguage": [
+        "en"
+      ],
+      "description": "Dulo movies and shows via dulo.mov resolve API (HLS)",
+      "enabled": true,
+      "filename": "providers/dulo6.js",
+      "id": "dulo",
+      "name": "Dulo",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "version": "1.1.0"
+    },
+    {
       "author": "Muse",
       "contentLanguage": [
         "hi",
@@ -651,5 +667,5 @@
       "version": "1.0.11"
     }
   ],
-  "version": "1.2.365"
+  "version": "1.2.366"
 }
