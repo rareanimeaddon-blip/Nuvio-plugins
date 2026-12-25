@@ -148,6 +148,22 @@
     {
       "author": "Muse",
       "contentLanguage": [
+        "en"
+      ],
+      "description": "Flicx movies and shows via fli.cx IMDb-keyed own HLS",
+      "enabled": true,
+      "filename": "providers/flicx1.js",
+      "id": "flicx",
+      "name": "Flicx",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "author": "Muse",
+      "contentLanguage": [
         "hi",
         "en"
       ],
@@ -651,5 +667,5 @@
       "version": "1.0.11"
     }
   ],
-  "version": "1.2.369"
+  "version": "1.2.370"
 }
