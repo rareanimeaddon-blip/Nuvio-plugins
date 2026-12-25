@@ -40,14 +40,14 @@
       ],
       "description": "AniDisk anime streams via Hydrax",
       "enabled": true,
-      "filename": "providers/anidisk20.js",
+      "filename": "providers/anidisk21.js",
       "id": "anidisk",
       "name": "AniDisk",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.19"
+      "version": "1.0.20"
     },
     {
       "author": "phisher98",
@@ -72,14 +72,14 @@
       ],
       "description": "AnimeSalt anime streams",
       "enabled": true,
-      "filename": "providers/animesalt14.js",
+      "filename": "providers/animesalt15.js",
       "id": "animesalt",
       "name": "AnimeSalt",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.3"
+      "version": "1.1.4"
     },
     {
       "author": "Converted",
@@ -88,14 +88,14 @@
       ],
       "description": "AnimeWorld anime streams",
       "enabled": true,
-      "filename": "providers/animeworld19.js",
+      "filename": "providers/animeworld20.js",
       "id": "animeworld",
       "name": "AnimeWorld",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.18"
+      "version": "1.0.19"
     },
     {
       "author": "Converted",
@@ -104,14 +104,14 @@
       ],
       "description": "CastleTV movies and shows",
       "enabled": true,
-      "filename": "providers/castletv18.js",
+      "filename": "providers/castletv19.js",
       "id": "castletv",
       "name": "CastleTV",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.8"
+      "version": "1.1.9"
     },
     {
       "author": "Converted",
@@ -153,14 +153,14 @@
       ],
       "description": "Hindi/dual-audio movies & web series \u2014 IMDb-keyed, HubCloud/PixelDrain + direct files",
       "enabled": true,
-      "filename": "providers/dudefilms8.js",
+      "filename": "providers/dudefilms9.js",
       "id": "dudefilms",
       "name": "DudeFilms",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.8"
+      "version": "1.0.9"
     },
     {
       "author": "phisher98 (ported by Muse)",
@@ -169,14 +169,14 @@
       ],
       "description": "Movies and series from goojara.to - port of phisher98's CloudStream Goojara plugin. v2.1.1: fast path - no clock chains, one server at a time, stop at 2 streams (phone bridge was choking on the old build's request volume).",
       "enabled": true,
-      "filename": "providers/goojara25.js",
+      "filename": "providers/goojara26.js",
       "id": "goojara",
       "name": "Goojara",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "2.1.7"
+      "version": "2.1.8"
     },
     {
       "author": "NuvioPlugin",
@@ -219,14 +219,14 @@
       ],
       "description": "Hindi and dual-audio movies and series from v1.hindmovie.im, resolved to direct files via GDShine",
       "enabled": true,
-      "filename": "providers/hindmovies19.js",
+      "filename": "providers/hindmovies20.js",
       "id": "hindmovies",
       "name": "HindMovies",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.17"
+      "version": "1.1.18"
     },
     {
       "author": "Converted",
@@ -235,14 +235,14 @@
       ],
       "description": "Kartoons animated content",
       "enabled": true,
-      "filename": "providers/kartoons10.js",
+      "filename": "providers/kartoons11.js",
       "id": "kartoons",
       "name": "Kartoons",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.9"
+      "version": "1.0.10"
     },
     {
       "author": "Converted",
@@ -267,14 +267,14 @@
       ],
       "description": "MovieBox movies and shows",
       "enabled": true,
-      "filename": "providers/moviebox31.js",
+      "filename": "providers/moviebox32.js",
       "id": "moviebox",
       "name": "MovieBox",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.20"
+      "version": "1.1.21"
     },
     {
       "author": "Converted",
@@ -283,14 +283,14 @@
       ],
       "description": "MovieLinkBD movies and series in Hindi (broad extraction + browser-header refetch fallback; subtitle passthrough)",
       "enabled": true,
-      "filename": "providers/movielinkbd15.js",
+      "filename": "providers/movielinkbd16.js",
       "id": "movielinkbd6",
       "name": "MovieLinkBD",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.2"
+      "version": "1.1.3"
     },
     {
       "author": "Converted",
@@ -299,14 +299,14 @@
       ],
       "description": "MoviesDrive movies and shows",
       "enabled": true,
-      "filename": "providers/moviesdrive19.js",
+      "filename": "providers/moviesdrive20.js",
       "id": "moviesdrive",
       "name": "MoviesDrive",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.18"
+      "version": "1.1.19"
     },
     {
       "author": "Converted",
@@ -331,14 +331,14 @@
       ],
       "description": "MeowTV movies and shows via meowtv.ru (HLS)",
       "enabled": true,
-      "filename": "providers/meowtv5.js",
+      "filename": "providers/meowtv6.js",
       "id": "meowtv",
       "name": "MeowTV",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "author": "Converted",
@@ -349,14 +349,14 @@
       ],
       "description": "MovieBlast movies and shows via its app API, direct signed links",
       "enabled": true,
-      "filename": "providers/movieblast4.js",
+      "filename": "providers/movieblast5.js",
       "id": "movieblast",
       "name": "MovieBlast",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "author": "Converted",
@@ -365,14 +365,14 @@
       ],
       "description": "NetMirror movies and shows",
       "enabled": true,
-      "filename": "providers/netmirror27.js",
+      "filename": "providers/netmirror28.js",
       "id": "netmirror",
       "name": "NetMirror",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.3.7"
+      "version": "1.3.8"
     },
     {
       "author": "Converted",
@@ -382,14 +382,14 @@
       ],
       "description": "NxSha movies and TV (web.nxsha.app): direct streams from its own servers Mahalala, Nitro, Awsind and Icemango, all audio tracks and qualities",
       "enabled": true,
-      "filename": "providers/nxsha10.js",
+      "filename": "providers/nxsha11.js",
       "id": "nxsha",
       "name": "NxSha",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.9"
+      "version": "1.0.10"
     },
     {
       "author": "Converted",
@@ -398,14 +398,14 @@
       ],
       "description": "OneTouchTV movies and shows",
       "enabled": true,
-      "filename": "providers/onetouchtv18.js",
+      "filename": "providers/onetouchtv19.js",
       "id": "onetouchtv",
       "name": "OneTouchTV",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.17"
+      "version": "1.1.18"
     },
     {
       "author": "Converted",
@@ -414,14 +414,14 @@
       ],
       "description": "PirateXPlay movies and shows",
       "enabled": true,
-      "filename": "providers/piratexplay27.js",
+      "filename": "providers/piratexplay28.js",
       "id": "piratexplay",
       "name": "PirateXPlay",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.27"
+      "version": "1.0.28"
     },
     {
       "author": "Converted",
@@ -446,14 +446,14 @@
       ],
       "description": "RareAnime anime streams",
       "enabled": true,
-      "filename": "providers/rareanime21.js",
+      "filename": "providers/rareanime22.js",
       "id": "rareanime",
       "name": "RareAnime",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.21"
+      "version": "1.0.22"
     },
     {
       "author": "Converted",
@@ -479,14 +479,14 @@
       ],
       "description": "StreamFlix movies and shows",
       "enabled": true,
-      "filename": "providers/streamflix17.js",
+      "filename": "providers/streamflix18.js",
       "id": "streamflix",
       "name": "StreamFlix",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.20"
+      "version": "1.0.21"
     },
     {
       "author": "Converted",
@@ -496,14 +496,14 @@
       ],
       "description": "ThugTV movies and TV (thugtv.st): direct HLS streams from its own servers Citadel and Prime",
       "enabled": true,
-      "filename": "providers/thugtv10.js",
+      "filename": "providers/thugtv11.js",
       "id": "thugtv",
       "name": "ThugTV",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.9"
+      "version": "1.0.10"
     },
     {
       "author": "Converted",
@@ -512,13 +512,13 @@
       ],
       "description": "Toonix (toonix.bond) - TV anime and cartoons via the site's own hydrax streams API (SORA server, 480p/360p MP4) plus direct archive.org MP4s (Legacy server).",
       "enabled": true,
-      "filename": "providers/toonix6.js",
+      "filename": "providers/toonix7.js",
       "id": "toonix",
       "name": "Toonix",
       "supportedTypes": [
         "tv"
       ],
-      "version": "1.0.6"
+      "version": "1.0.7"
     },
     {
       "author": "Converted",
@@ -560,14 +560,14 @@
       ],
       "description": "VideoAPI movies and TV (videoapi.la): direct HLS master via Vimeos embed, own .vtt subs + addon English subs",
       "enabled": true,
-      "filename": "providers/videoapi5.js",
+      "filename": "providers/videoapi6.js",
       "id": "videoapi",
       "name": "VideoAPI",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "id": "vidlink",
@@ -592,14 +592,14 @@
       ],
       "description": "Vidy (vidy.st) \u2014 movies & TV via 18 city servers, up to 2160p",
       "enabled": true,
-      "filename": "providers/vidy10.js",
+      "filename": "providers/vidy11.js",
       "id": "vidy",
       "name": "Vidy",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.10"
+      "version": "1.0.11"
     },
     {
       "author": "Converted",
@@ -608,14 +608,14 @@
       ],
       "description": "XPass movies and shows",
       "enabled": true,
-      "filename": "providers/xpass21.js",
+      "filename": "providers/xpass22.js",
       "id": "xpass",
       "name": "XPass",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.4.8"
+      "version": "1.4.9"
     },
     {
       "author": "phisher98 (ported)",
@@ -625,14 +625,14 @@
       ],
       "description": "Xon anime & cartoons via the live Xon API \u2014 Hindi/English/Telugu/Tamil dubs, direct mp4",
       "enabled": true,
-      "filename": "providers/xon6.js",
+      "filename": "providers/xon7.js",
       "id": "xon",
       "name": "Xon",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "author": "NuvioPlugin",
@@ -641,15 +641,15 @@
       ],
       "description": "ZXCStream movies and shows via VidBolt resolve",
       "enabled": true,
-      "filename": "providers/zxcstream10.js",
+      "filename": "providers/zxcstream11.js",
       "id": "zxcstream",
       "name": "ZXCStream",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.10"
+      "version": "1.0.11"
     }
   ],
-  "version": "1.2.362"
+  "version": "1.2.363"
 }
