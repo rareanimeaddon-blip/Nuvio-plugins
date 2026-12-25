@@ -136,14 +136,14 @@
       ],
       "description": "CNO movies and shows via cno.to (HLS)",
       "enabled": true,
-      "filename": "providers/cno22.js",
+      "filename": "providers/cno23.js",
       "id": "cno",
       "name": "CNO",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.11"
+      "version": "1.0.12"
     },
     {
       "author": "replitfree6-lang (adapted)",
@@ -667,5 +667,5 @@
       "version": "1.0.11"
     }
   ],
-  "version": "1.2.366"
+  "version": "1.2.367"
 }
