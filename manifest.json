@@ -136,14 +136,14 @@
       ],
       "description": "Dulo movies and shows via dulo.mov resolve API (HLS)",
       "enabled": true,
-      "filename": "providers/dulo6.js",
+      "filename": "providers/dulo7.js",
       "id": "dulo",
       "name": "Dulo",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "author": "Muse",
@@ -667,5 +667,5 @@
       "version": "1.0.11"
     }
   ],
-  "version": "1.2.370"
+  "version": "1.2.371"
 }
