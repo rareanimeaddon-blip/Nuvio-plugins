@@ -8,14 +8,14 @@
       ],
       "description": "111477 direct .mkv file index",
       "enabled": true,
-      "filename": "providers/11147712.js",
+      "filename": "providers/11147713.js",
       "id": "111477",
       "name": "111477",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.11"
+      "version": "1.0.12"
     },
     {
       "author": "phisher98 (adapted)",
@@ -393,23 +393,6 @@
     {
       "author": "Converted",
       "contentLanguage": [
-        "en",
-        "hi"
-      ],
-      "description": "NxSha movies and TV (web.nxsha.app): direct streams from its own servers Mahalala, Nitro, Awsind and Icemango, all audio tracks and qualities",
-      "enabled": true,
-      "filename": "providers/nxsha12.js",
-      "id": "nxsha",
-      "name": "NxSha",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "version": "1.0.11"
-    },
-    {
-      "author": "Converted",
-      "contentLanguage": [
         "en"
       ],
       "description": "OneTouchTV movies and shows",
@@ -667,5 +650,5 @@
       "version": "1.0.11"
     }
   ],
-  "version": "1.2.371"
+  "version": "1.2.372"
 }
