@@ -56,14 +56,14 @@
       ],
       "description": "Anime Dekho (animedekho.tv) - Hindi dubbed anime, cartoons and movies. Converted 1:1 from AnimeDekhoProvider.cs3 (CloudStream3 plugin v72 by phisher98), including the DGT watch API, ad-gate bypass and all registered extractors.",
       "enabled": true,
-      "filename": "providers/animedekho3.js",
+      "filename": "providers/animedekho4.js",
       "id": "animedekho",
       "name": "Anime Dekho",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.9"
+      "version": "1.0.10"
     },
     {
       "author": "Converted",
@@ -650,5 +650,5 @@
       "version": "1.0.11"
     }
   ],
-  "version": "1.2.372"
+  "version": "1.2.373"
 }
