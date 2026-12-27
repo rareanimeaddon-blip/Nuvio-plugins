@@ -472,6 +472,23 @@
       "version": "1.1.13"
     },
     {
+      "author": "Kotlinsyd (adapted)",
+      "contentLanguage": [
+        "hi",
+        "en"
+      ],
+      "description": "SSR Movies Hindi dual-audio direct files via HubCloud/Direct-Cloud",
+      "enabled": true,
+      "filename": "providers/ssrmovies1.js",
+      "id": "ssrmovies",
+      "name": "SSR Movies",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "author": "Converted",
       "contentLanguage": [
         "en"
@@ -650,5 +667,5 @@
       "version": "1.0.11"
     }
   ],
-  "version": "1.2.373"
+  "version": "1.2.374"
 }
