@@ -489,6 +489,23 @@
       "version": "1.0.0"
     },
     {
+      "author": "Muse",
+      "contentLanguage": [
+        "hi",
+        "en"
+      ],
+      "description": "PVRPlay movies and shows via app API direct MP4 (English/Hindi dub)",
+      "enabled": true,
+      "filename": "providers/pvrplay4.js",
+      "id": "pvrplay",
+      "name": "PVRPlay",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "author": "Converted",
       "contentLanguage": [
         "en"
@@ -667,5 +684,5 @@
       "version": "1.0.11"
     }
   ],
-  "version": "1.2.374"
+  "version": "1.2.375"
 }
