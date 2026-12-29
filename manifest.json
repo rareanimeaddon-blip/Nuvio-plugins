@@ -381,14 +381,14 @@
       ],
       "description": "NetMirror movies and shows",
       "enabled": true,
-      "filename": "providers/netmirror29.js",
+      "filename": "providers/netmirror30.js",
       "id": "netmirror",
       "name": "NetMirror",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.3.9"
+      "version": "1.4.0"
     },
     {
       "author": "Converted",
@@ -684,5 +684,5 @@
       "version": "1.0.11"
     }
   ],
-  "version": "1.2.382"
+  "version": "1.2.383"
 }
