@@ -104,14 +104,14 @@
       ],
       "description": "CastleTV movies and shows",
       "enabled": true,
-      "filename": "providers/castletv19.js",
+      "filename": "providers/castletv20.js",
       "id": "castletv",
       "name": "CastleTV",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.9"
+      "version": "1.1.10"
     },
     {
       "author": "Converted",
@@ -120,14 +120,14 @@
       ],
       "description": "CineJoy movies and shows",
       "enabled": true,
-      "filename": "providers/cinejoy20.js",
+      "filename": "providers/cinejoy21.js",
       "id": "cinejoy",
       "name": "CineJoy",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.1.11"
+      "version": "1.1.12"
     },
     {
       "author": "replitfree6-lang (adapted)",
@@ -684,5 +684,5 @@
       "version": "1.0.11"
     }
   ],
-  "version": "1.2.385"
+  "version": "1.2.386"
 }
