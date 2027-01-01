@@ -8,14 +8,14 @@
       ],
       "description": "111477 direct .mkv file index",
       "enabled": true,
-      "filename": "providers/11147714.js",
+      "filename": "providers/11147715.js",
       "id": "111477",
       "name": "111477",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "version": "1.0.13"
+      "version": "1.0.14"
     },
     {
       "author": "phisher98 (adapted)",
@@ -684,5 +684,5 @@
       "version": "1.0.12"
     }
   ],
-  "version": "1.2.387"
+  "version": "1.2.388"
 }
